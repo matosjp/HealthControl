@@ -253,6 +253,239 @@ document.addEventListener('DOMContentLoaded', () => {
                         <animate attributeName="y2" values="55;75;48;55" dur="2s" repeatCount="indefinite" />
                     </line>
                   </svg>`
+        },
+        {
+            id: 'ex_13',
+            name: 'Supino Máquina (Palma Aberta)',
+            category: 'peito',
+            muscle: 'Peitoral, Deltóide Anterior e Tríceps',
+            equipment: 'Máquina Articulada (Pegada Neutra)',
+            calories: 115,
+            sets: '4 séries de 10-12 reps (Tempo 3-1-1)',
+            desc: 'Empurre com a base da palma das mãos em pegada neutra sem fechar o polegar com força (proteção De Quervain). Pare antes de travar os cotovelos.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <rect x="30" y="30" width="10" height="45" rx="3" fill="#64748B" />
+                    <circle cx="48" cy="45" r="7" fill="#FF7555" />
+                    <line x1="48" y1="52" x2="48" y2="72" stroke="#334155" stroke-width="5" />
+                    <line x1="48" y1="56" x2="72" y2="56" stroke="#2DA4E8" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x2" values="56;78;56" dur="2.4s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_14',
+            name: 'Voador / Peck Deck (Antebraços)',
+            category: 'peito',
+            muscle: 'Peitoral Maior',
+            equipment: 'Máquina Peck Deck',
+            calories: 95,
+            sets: '3 séries de 12-15 reps',
+            desc: 'Apoie os antebraços nas almofadas mantendo punhos e polegares relaxados. Controle o retorno sem hiperestender os ombros.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="50" cy="34" r="7" fill="#FF7555" />
+                    <rect x="42" y="42" width="16" height="30" rx="4" fill="#334155" />
+                    <line x1="25" y1="52" x2="42" y2="52" stroke="#12B886" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x1" values="20;40;20" dur="2.2s" repeatCount="indefinite" />
+                    </line>
+                    <line x1="58" y1="52" x2="75" y2="52" stroke="#12B886" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x2" values="80;60;80" dur="2.2s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_15',
+            name: 'Elevação Lateral na Polia (Munhequeira)',
+            category: 'ombros',
+            muscle: 'Deltóide Lateral',
+            equipment: 'Polia Baixa + Munhequeira',
+            calories: 80,
+            sets: '3 séries de 12-15 reps',
+            desc: 'Prenda a munhequeira no punho/antebraço para eliminar a pegada manual. Eleve até 80-90° mantendo os cotovelos levemente flexionados.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="42" cy="34" r="7" fill="#FF7555" />
+                    <line x1="42" y1="42" x2="42" y2="76" stroke="#334155" stroke-width="5" />
+                    <line x1="42" y1="48" x2="72" y2="62" stroke="#FFA629" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="y2" values="68;44;68" dur="2s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_16',
+            name: 'Tríceps na Polia com Munhequeira',
+            category: 'bracos',
+            muscle: 'Tríceps Braquial',
+            equipment: 'Polia Alta + Munhequeira',
+            calories: 85,
+            sets: '3 séries de 12-15 reps',
+            desc: 'Fixe a tira no antebraço distal para zero tensão no tendão do polegar. Estenda até quase travar o cotovelo, mantendo 5° de folga articular.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="45" cy="30" r="7" fill="#FF7555" />
+                    <line x1="45" y1="38" x2="45" y2="74" stroke="#334155" stroke-width="5" />
+                    <line x1="45" y1="46" x2="66" y2="66" stroke="#F06595" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="y2" values="46;72;46" dur="1.9s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_17',
+            name: 'Dead Bug (Estabilização de Core)',
+            category: 'core',
+            muscle: 'Transverso Abdominal e Lombar',
+            equipment: 'Colchonete',
+            calories: 75,
+            sets: '3 séries de 10 reps por lado',
+            desc: 'Deitado com lombar pressionada no chão, estenda braço e perna opostos lentamente sem apoiar os pés com impacto. Excelente para hipermobilidade.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <line x1="20" y1="70" x2="80" y2="70" stroke="#CBD5E1" stroke-width="4" />
+                    <line x1="30" y1="62" x2="68" y2="62" stroke="#7048E8" stroke-width="6" stroke-linecap="round" />
+                    <circle cx="74" cy="58" r="6" fill="#FF7555" />
+                    <line x1="36" y1="62" x2="36" y2="38" stroke="#2DA4E8" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="x2" values="36;20;36" dur="2.4s" repeatCount="indefinite" />
+                    </line>
+                    <line x1="60" y1="62" x2="60" y2="38" stroke="#2DA4E8" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="x2" values="60;76;60" dur="2.4s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_18',
+            name: 'Cadeira Extensora Controlada',
+            category: 'pernas',
+            muscle: 'Quadríceps',
+            equipment: 'Cadeira Extensora',
+            calories: 105,
+            sets: '3 séries de 12-15 reps (1s pausa)',
+            desc: 'Sentado sem carga na fáscia plantar. Estenda até quase o topo, segure 1 segundo em isometria para estabilizar a patela e desça em 3 segundos.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <rect x="28" y="42" width="12" height="32" rx="3" fill="#64748B" />
+                    <circle cx="42" cy="32" r="7" fill="#FF7555" />
+                    <line x1="42" y1="54" x2="62" y2="54" stroke="#334155" stroke-width="5" />
+                    <line x1="62" y1="54" x2="62" y2="78" stroke="#FFA629" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x2" values="62;84;62" dur="2.2s" repeatCount="indefinite" />
+                        <animate attributeName="y2" values="78;56;78" dur="2.2s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_19',
+            name: 'Cadeira / Mesa Flexora',
+            category: 'pernas',
+            muscle: 'Isquiotibiais (Posteriores)',
+            equipment: 'Máquina Flexora',
+            calories: 105,
+            sets: '3 séries de 12-15 reps',
+            desc: 'Flexione os joelhos de forma controlada sem hiperestender no retorno. Zero impacto plantar.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <line x1="20" y1="62" x2="72" y2="62" stroke="#334155" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="24" cy="52" r="6" fill="#FF7555" />
+                    <line x1="72" y1="62" x2="86" y2="62" stroke="#E64980" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x2" values="86;62;86" dur="2.1s" repeatCount="indefinite" />
+                        <animate attributeName="y2" values="62;38;62" dur="2.1s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_20',
+            name: 'Elevação Pélvica (Glute Bridge)',
+            category: 'pernas',
+            muscle: 'Glúteos e Posteriores',
+            equipment: 'Colchonete / Tênis Acolchoado',
+            calories: 100,
+            sets: '3 séries de 12-15 reps',
+            desc: 'Apoie os calcanhares no solo com tênis acolchoado, eleve o quadril contraindo os glúteos sem hiperextensão lombar.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <line x1="15" y1="75" x2="85" y2="75" stroke="#CBD5E1" stroke-width="4" />
+                    <circle cx="26" cy="67" r="6" fill="#FF7555" />
+                    <path d="M 32 70 L 54 70 L 72 75" stroke="#40C057" stroke-width="5" fill="none" stroke-linecap="round">
+                        <animate attributeName="d" values="M 32 70 L 54 70 L 72 75; M 32 70 L 54 50 L 72 75; M 32 70 L 54 70 L 72 75" dur="2.2s" repeatCount="indefinite" />
+                    </path>
+                  </svg>`
+        },
+        {
+            id: 'ex_21',
+            name: 'Bike Ergométrica Intervalada (HIIT)',
+            category: 'cardio',
+            muscle: 'Sistema Cardiovascular e Pernas',
+            equipment: 'Bicicleta Ergométrica',
+            calories: 190,
+            sets: '18 min (30s forte / 60s leve)',
+            desc: 'Cardio metabólico para perda de gordura sem impacto na fáscia plantar. Apoie o meio do pé no pedal com tênis de solado firme.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="32" cy="68" r="14" stroke="#2DA4E8" stroke-width="4" fill="none" />
+                    <circle cx="68" cy="68" r="14" stroke="#2DA4E8" stroke-width="4" fill="none" />
+                    <circle cx="50" cy="68" r="5" fill="#FF5A73">
+                        <animateTransform attributeName="transform" type="rotate" from="0 50 68" to="360 50 68" dur="1.4s" repeatCount="indefinite" />
+                    </circle>
+                  </svg>`
+        },
+        {
+            id: 'ex_22',
+            name: 'Puxada Alta com Straps/Ganchos',
+            category: 'costas',
+            muscle: 'Latíssimo do Dorso e Romboides',
+            equipment: 'Polia Alta + Ganchos de Punho',
+            calories: 115,
+            sets: '4 séries de 10-12 reps',
+            desc: 'Use ganchos/straps de punho com pegada neutra para descarregar o tendão do polegar (De Quervain). Controle a subida sem soltar os ombros.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <line x1="25" y1="22" x2="75" y2="22" stroke="#7048E8" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="y1" values="22;46;22" dur="2.3s" repeatCount="indefinite" />
+                        <animate attributeName="y2" values="22;46;22" dur="2.3s" repeatCount="indefinite" />
+                    </line>
+                    <circle cx="50" cy="58" r="7" fill="#FF7555" />
+                    <rect x="42" y="66" width="16" height="22" rx="4" fill="#334155" />
+                  </svg>`
+        },
+        {
+            id: 'ex_23',
+            name: 'Remada Máquina Apoiada (Pegada Neutra)',
+            category: 'costas',
+            muscle: 'Dorsais e Trapézio Médio',
+            equipment: 'Máquina de Remada com Apoio',
+            calories: 120,
+            sets: '4 séries de 10-12 reps',
+            desc: 'Peito apoiado protege a coluna hipermóvel. Use straps ou pegada neutra suave sem pinçar com o polegar.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <rect x="34" y="38" width="10" height="34" rx="3" fill="#64748B" />
+                    <circle cx="48" cy="36" r="7" fill="#FF7555" />
+                    <line x1="48" y1="52" x2="74" y2="52" stroke="#2DA4E8" stroke-width="5" stroke-linecap="round">
+                        <animate attributeName="x2" values="78;54;78" dur="2.2s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_24',
+            name: 'Face Pull com Munhequeira',
+            category: 'ombros',
+            muscle: 'Deltóide Posterior e Manguito',
+            equipment: 'Polia Alta + Munhequeiras',
+            calories: 75,
+            sets: '3 séries de 15 reps',
+            desc: 'Prenda as munhequeiras nos punhos e puxe em direção à testa para fortalecer estabilizadores escapulares sem estressar o punho.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="62" cy="40" r="7" fill="#FF7555" />
+                    <line x1="62" y1="48" x2="62" y2="78" stroke="#334155" stroke-width="5" />
+                    <line x1="25" y1="40" x2="54" y2="40" stroke="#40C057" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="x2" values="36;56;36" dur="2s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
+        },
+        {
+            id: 'ex_25',
+            name: 'Rosca Bíceps na Polia (Munhequeira)',
+            category: 'bracos',
+            muscle: 'Bíceps Braquial',
+            equipment: 'Polia Baixa + Munhequeira',
+            calories: 80,
+            sets: '3 séries de 12 reps',
+            desc: 'Com munhequeira no punho/antebraço, flexione o cotovelo de forma controlada sem sobrecarregar os tendões do polegar.',
+            svg: `<svg viewBox="0 0 100 100" class="exercise-animated-svg">
+                    <circle cx="50" cy="30" r="7" fill="#FF7555" />
+                    <line x1="50" y1="38" x2="50" y2="74" stroke="#334155" stroke-width="5" />
+                    <line x1="50" y1="54" x2="68" y2="66" stroke="#12B886" stroke-width="4" stroke-linecap="round">
+                        <animate attributeName="y2" values="70;42;70" dur="1.9s" repeatCount="indefinite" />
+                    </line>
+                  </svg>`
         }
     ];
 
@@ -286,6 +519,33 @@ document.addEventListener('DOMContentLoaded', () => {
             duration: 50,
             calories: 420,
             exerciseIds: ['ex_5', 'ex_6', 'ex_11', 'ex_12']
+        },
+        {
+            id: 'rout_recomp_1',
+            name: 'Dia 1 (Joint-Safe): Push & Core',
+            day: 'Segunda-feira',
+            focus: 'Recomposição (Sem Punho/Impacto)',
+            duration: 45,
+            calories: 450,
+            exerciseIds: ['ex_13', 'ex_14', 'ex_15', 'ex_16', 'ex_17']
+        },
+        {
+            id: 'rout_recomp_2',
+            name: 'Dia 2 (Joint-Safe): Pernas & Bike HIIT',
+            day: 'Quarta-feira',
+            focus: 'Recomposição (Zero Impacto Plantar)',
+            duration: 50,
+            calories: 535,
+            exerciseIds: ['ex_6', 'ex_18', 'ex_19', 'ex_20', 'ex_21']
+        },
+        {
+            id: 'rout_recomp_3',
+            name: 'Dia 3 (Joint-Safe): Costas & Estabilidade',
+            day: 'Sexta-feira',
+            focus: 'Recomposição (Hipermobilidade/Straps)',
+            duration: 45,
+            calories: 460,
+            exerciseIds: ['ex_22', 'ex_23', 'ex_24', 'ex_25', 'ex_11']
         }
     ];
 
@@ -358,6 +618,33 @@ document.addEventListener('DOMContentLoaded', () => {
             foods: [
                 { id: 'f3', name: 'Whey Protein Shake', calories: 140, protein: 26.0, carbs: 3.5, fat: 1.5, slot: 'breakfast', qty: 2, time: '7:30 AM' },
                 { id: 'f5', name: 'Grilled Chicken & Quinoa', calories: 420, protein: 42.0, carbs: 35.0, fat: 8.0, slot: 'lunch', qty: 1, time: '12:45 PM' },
+                { id: 'f7', name: 'Dates with Roasted Chicken', calories: 345, protein: 32.0, carbs: 28.0, fat: 9.0, slot: 'dinner', qty: 1, time: '8:00 PM' }
+            ]
+        },
+        {
+            id: 'p_3',
+            name: 'Lucas (Joint-Safe)',
+            avatar: '🧔',
+            age: 28,
+            height: 176,
+            weight: 82.0,
+            weightGoal: 76.0,
+            gastoCalorico: 2300,
+            waterIntake: 2000,
+            waterGoal: 3500,
+            exerciseMinutes: 45,
+            exerciseGoal: 60,
+            objective: 'perda_peso',
+            hydrationAlarmEnabled: true,
+            hydrationIntervalMins: 60,
+            hydrationVolumeMl: 250,
+            hydrationStartTime: '08:00',
+            hydrationEndTime: '22:00',
+            routines: DEFAULT_ROUTINES.filter(r => r.id.startsWith('rout_recomp_')),
+            foods: [
+                { id: 'f1', name: 'Tea, Bread & Egg', calories: 205, protein: 14.5, carbs: 22.0, fat: 6.5, slot: 'breakfast', qty: 1, time: '8:00 AM' },
+                { id: 'f3', name: 'Whey Protein Shake', calories: 140, protein: 26.0, carbs: 3.5, fat: 1.5, slot: 'breakfast', qty: 1, time: '8:30 AM' },
+                { id: 'f5', name: 'Grilled Chicken & Quinoa', calories: 420, protein: 42.0, carbs: 35.0, fat: 8.0, slot: 'lunch', qty: 1, time: '1:00 PM' },
                 { id: 'f7', name: 'Dates with Roasted Chicken', calories: 345, protein: 32.0, carbs: 28.0, fat: 9.0, slot: 'dinner', qty: 1, time: '8:00 PM' }
             ]
         }
@@ -443,7 +730,14 @@ document.addEventListener('DOMContentLoaded', () => {
             state.activeProfileId = profile.id;
         }
         if (profile) {
-            if (!profile.routines) profile.routines = cloneData(DEFAULT_ROUTINES);
+            if (!profile.routines) {
+                profile.routines = cloneData(DEFAULT_ROUTINES);
+            } else {
+                const existingIds = new Set(profile.routines.map(r => r.id));
+                DEFAULT_ROUTINES.filter(r => r.id.startsWith('rout_recomp_')).forEach(r => {
+                    if (!existingIds.has(r.id)) profile.routines.push(cloneData(r));
+                });
+            }
             if (profile.hydrationAlarmEnabled === undefined) profile.hydrationAlarmEnabled = true;
             if (!profile.hydrationIntervalMins) profile.hydrationIntervalMins = 60;
             if (!profile.hydrationVolumeMl) profile.hydrationVolumeMl = 250;

@@ -15,6 +15,8 @@
   },
   "exercicios": {
     "perda_peso": [
+      { "nome": "Bike Ergométrica Intervalada (Sem Impacto)", "calorias_queimadas": 450 },
+      { "nome": "Natação / Hidroginástica", "calorias_queimadas": 500 },
       { "nome": "Corrida", "calorias_queimadas": 600 },
       { "nome": "HIIT", "calorias_queimadas": 500 }
     ],
