@@ -364,16 +364,65 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     // -------------------------------------------------------------
+    // SHARED HELPERS (SECURITY, STORAGE, CLONING, API SYNC)
+    // -------------------------------------------------------------
+    const HTML_ESCAPE_MAP = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    };
+
+    function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, ch => HTML_ESCAPE_MAP[ch]);
+    }
+
+    function cloneData(value) {
+        return JSON.parse(JSON.stringify(value));
+    }
+
+    function safeJsonParse(raw, fallback) {
+        if (!raw) return cloneData(fallback);
+        try {
+            const parsed = JSON.parse(raw);
+            return parsed !== null && parsed !== undefined ? parsed : cloneData(fallback);
+        } catch (err) {
+            console.warn('Falha ao ler dados locais, restaurando padrão:', err);
+            return cloneData(fallback);
+        }
+    }
+
+    function getGreetingPrefix(date = new Date()) {
+        const hour = date.getHours();
+        if (hour < 12) return 'Good morning';
+        if (hour < 18) return 'Good afternoon';
+        return 'Good evening';
+    }
+
+    function syncBackend(endpoint, method, payload) {
+        if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;
+        fetch(endpoint, {
+            method,
+            headers: { 'Content-Type': 'application/json' },
+            body: payload ? JSON.stringify(payload) : undefined
+        }).catch(() => {
+            // Static hosting (GitHub Pages / http.server) does not expose /api
+        });
+    }
+
+    // -------------------------------------------------------------
     // APPLICATION STATE
     // -------------------------------------------------------------
+    const today = new Date();
     let state = {
         currentView: 'view-dashboard',
         selectedSlotForAdd: 'breakfast',
         
         // Date management
-        selectedYear: 2026,
-        selectedMonth: 7, // August
-        selectedDay: 28,
+        selectedYear: today.getFullYear(),
+        selectedMonth: today.getMonth(),
+        selectedDay: today.getDate(),
 
         // Workout state
         activeMuscleFilter: 'all',
@@ -383,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () => {
         nextHydrationTargetTime: Date.now() + 60 * 60 * 1000,
 
         // Profiles
-        profiles: JSON.parse(localStorage.getItem('hc_profiles_list')) || DEFAULT_PROFILES,
+        profiles: safeJsonParse(localStorage.getItem('hc_profiles_list'), DEFAULT_PROFILES),
         activeProfileId: localStorage.getItem('hc_active_profile_id') || 'p_1'
     };
 
@@ -394,14 +443,14 @@ document.addEventListener('DOMContentLoaded', () => {
             state.activeProfileId = profile.id;
         }
         if (profile) {
-            if (!profile.routines) profile.routines = DEFAULT_ROUTINES;
+            if (!profile.routines) profile.routines = cloneData(DEFAULT_ROUTINES);
             if (profile.hydrationAlarmEnabled === undefined) profile.hydrationAlarmEnabled = true;
             if (!profile.hydrationIntervalMins) profile.hydrationIntervalMins = 60;
             if (!profile.hydrationVolumeMl) profile.hydrationVolumeMl = 250;
             if (!profile.hydrationStartTime) profile.hydrationStartTime = '08:00';
             if (!profile.hydrationEndTime) profile.hydrationEndTime = '22:00';
         }
-        return profile || DEFAULT_PROFILES[0];
+        return profile || cloneData(DEFAULT_PROFILES[0]);
     }
 
     function saveState() {
@@ -478,8 +527,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const greetingStatusEl = document.getElementById('greeting-status');
         const notifyDotEl = document.getElementById('notify-badge-dot');
 
-        if (avatarEl) avatarEl.innerHTML = `<span>${profile.avatar || '👩‍🦰'}</span>`;
-        if (greetingNameEl) greetingNameEl.textContent = profile.name || 'Usuário';
+        if (avatarEl) {
+            const span = document.createElement('span');
+            span.textContent = profile.avatar || '👩‍🦰';
+            avatarEl.replaceChildren(span);
+        }
+        const greetingTitleEl = document.querySelector('.greeting-title');
+        if (greetingTitleEl) {
+            greetingTitleEl.innerHTML = `${getGreetingPrefix()} <span id="greeting-user-name">${escapeHtml(profile.name || 'Usuário')}</span> <span class="emoji-smile">🙃</span>`;
+        } else if (greetingNameEl) {
+            greetingNameEl.textContent = profile.name || 'Usuário';
+        }
         if (greetingStatusEl) {
             greetingStatusEl.textContent = `Meta: ${profile.weightGoal}kg • ${profile.height}cm • ${profile.age} anos`;
         }
@@ -590,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'meal-dashboard-card';
             
             const itemsText = data.items.length > 0 
-                ? data.items.map(i => i.name).join(', ')
+                ? data.items.map(i => escapeHtml(i.name)).join(', ')
                 : 'Nenhum alimento registrado';
 
             card.innerHTML = `
@@ -832,8 +890,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 
                 itemRow.innerHTML = `
                     <div class="slot-item-info">
-                        <span class="slot-item-name">${item.name}</span>
-                        <span class="slot-item-time">${item.time || ''}</span>
+                        <span class="slot-item-name">${escapeHtml(item.name)}</span>
+                        <span class="slot-item-time">${escapeHtml(item.time || '')}</span>
                     </div>
                     <div class="slot-item-controls">
                         <div class="portion-ctrl">
@@ -954,11 +1012,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 rCard.innerHTML = `
                     <div class="routine-card-info">
-                        <span class="routine-card-title">${routine.name}</span>
+                        <span class="routine-card-title">${escapeHtml(routine.name)}</span>
                         <div class="routine-card-tags">
-                            <span class="routine-chip-tag">📅 ${routine.day || 'Personalizado'}</span>
-                            <span class="routine-chip-tag">⚡ ${routine.focus || 'Hipertrofia'}</span>
-                            <span class="routine-chip-tag">⏱️ ~${routine.duration || 45} min</span>
+                            <span class="routine-chip-tag">📅 ${escapeHtml(routine.day || 'Personalizado')}</span>
+                            <span class="routine-chip-tag">⚡ ${escapeHtml(routine.focus || 'Hipertrofia')}</span>
+                            <span class="routine-chip-tag">⏱️ ~${Number(routine.duration) || 45} min</span>
                         </div>
                     </div>
                     <button class="btn-play-routine" title="Executar treino">▶</button>
@@ -1368,10 +1426,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             pCard.innerHTML = `
                 <div class="profile-item-left" title="Clique para ativar este perfil">
-                    <div class="p-item-avatar">${p.avatar || '👩‍🦰'}</div>
+                    <div class="p-item-avatar">${escapeHtml(p.avatar || '👩‍🦰')}</div>
                     <div class="p-item-info">
-                        <span class="p-item-name">${p.name} ${isActive ? '⭐ (Ativo)' : ''}</span>
-                        <span class="p-item-meta">${p.weight} kg • Meta: ${p.weightGoal} kg • ${p.gastoCalorico} kcal</span>
+                        <span class="p-item-name">${escapeHtml(p.name)} ${isActive ? '⭐ (Ativo)' : ''}</span>
+                        <span class="p-item-meta">${Number(p.weight) || 0} kg • Meta: ${Number(p.weightGoal) || 0} kg • ${Number(p.gastoCalorico) || 2000} kcal</span>
                     </div>
                 </div>
                 <div class="profile-item-actions">
@@ -1785,10 +1843,10 @@ document.addEventListener('DOMContentLoaded', () => {
             item.className = 'quick-food-item';
             item.innerHTML = `
                 <div class="qf-info">
-                    <span class="qf-name">${food.name}</span>
-                    <span class="qf-macros">P: ${food.protein}g • C: ${food.carbs}g • G: ${food.fat}g</span>
+                    <span class="qf-name">${escapeHtml(food.name)}</span>
+                    <span class="qf-macros">P: ${Number(food.protein) || 0}g • C: ${Number(food.carbs) || 0}g • G: ${Number(food.fat) || 0}g</span>
                 </div>
-                <span class="qf-cal">🔥 ${food.calories} kcal</span>
+                <span class="qf-cal">🔥 ${Number(food.calories) || 0} kcal</span>
             `;
 
             item.addEventListener('click', () => {
@@ -1864,11 +1922,12 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const profile = getActiveProfile();
 
-            const name = document.getElementById('food-name').value;
-            const calories = parseInt(document.getElementById('food-cal').value);
-            const protein = parseFloat(document.getElementById('food-prot').value);
-            const carbs = parseFloat(document.getElementById('food-carbs').value);
-            const fat = parseFloat(document.getElementById('food-fat').value);
+            const name = document.getElementById('food-name').value.trim();
+            if (!name) return;
+            const calories = Math.max(0, parseInt(document.getElementById('food-cal').value, 10) || 0);
+            const protein = Math.max(0, parseFloat(document.getElementById('food-prot').value) || 0);
+            const carbs = Math.max(0, parseFloat(document.getElementById('food-carbs').value) || 0);
+            const fat = Math.max(0, parseFloat(document.getElementById('food-fat').value) || 0);
             const slot = document.getElementById('food-meal-target').value;
 
             const now = new Date();
@@ -1889,6 +1948,16 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!profile.foods) profile.foods = [];
             profile.foods.push(newFood);
             DEFAULT_FOOD_DATABASE.unshift({ ...newFood });
+
+            syncBackend('/api/alimentos', 'POST', {
+                nome: name,
+                calorias: calories,
+                proteinas: protein,
+                carboidratos: carbs,
+                gorduras: fat,
+                slot,
+                qty: 1
+            });
 
             saveState();
             formCreateAlimento.reset();
@@ -2246,6 +2315,23 @@ document.addEventListener('DOMContentLoaded', () => {
             alert('💧 Preferências do Alarme de Hidratação salvas com sucesso!');
         });
     }
+
+    // -------------------------------------------------------------
+    // GLOBAL MODAL ACCESSIBILITY (ESC & BACKDROP)
+    // -------------------------------------------------------------
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) overlay.classList.remove('open');
+        });
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal-overlay.open').forEach(overlay => {
+                overlay.classList.remove('open');
+            });
+        }
+    });
 
     // -------------------------------------------------------------
     // INITIAL BOOTSTRAP & PWA REGISTRATION
